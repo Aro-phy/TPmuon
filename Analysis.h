@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <vector>
+#include <fstream>
 #include "UCTMFileReader.h"
 #include "TFile.h"
 #include "TTree.h"
@@ -41,6 +42,8 @@ private:
   double Tmin;
   double Tmax;
   double dt;
+
+  std::ofstream fichier_dt;
 };
 
 #endif
