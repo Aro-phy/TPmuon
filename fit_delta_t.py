@@ -14,7 +14,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 
-fichier = sys.argv[1] if len(sys.argv) > 1 else "delta_t.txt"
+fichier = sys.argv[1] if len(sys.argv) > 1 else "delta_t_2.txt"
 dt = np.loadtxt(fichier)                     # lines starting with '#' are skipped
 print(f"{len(dt)} delta_t read from {fichier}")
 
@@ -30,7 +30,7 @@ def model(t, A, tau, C):
 
 # 3. fit range: drop the first bin (double minima of the same pulse),
 #    the end of the acquisition window and the empty bins
-m = (t > 0.5) & (t < 30) & (counts > 0)
+m = (t > 0) & (t < 30) & (counts > 0)
 
 # 4. chi2 fit
 p, cov = curve_fit(model, t[m], counts[m], p0=[counts[1], 2.2, counts[-5]],
@@ -46,12 +46,12 @@ print(f"A = {A:.0f}, C = {C:.1f}, chi2/ndf = {chi2:.1f}/{ndf}")
 plt.errorbar(t, counts, yerr=err, fmt="o", ms=3, label="Data")
 plt.plot(t[m], model(t[m], *p), "r-",
          label=rf"Fit: $\tau$ = {tau:.3f} ± {etau:.3f} µs")
-plt.axhline(C, ls="--", color="gray", lw=1, label="Flat background C")
+plt.axhline(C, ls="--", color="gray", lw=1, label=rf"Flat background C= {C:.1f}")
 plt.yscale("log")
 plt.xlabel(r"$\Delta t$ (µs)")
 plt.ylabel(f"Events / {largeur} µs")
 plt.title(rf"Muon lifetime — $\chi^2$/ndf = {chi2:.1f}/{ndf}")
 plt.legend()
 plt.tight_layout()
-plt.savefig("fit_delta_t.png", dpi=140)
+plt.savefig("fit_delta_t_2.png", dpi=140)
 plt.show()
