@@ -19,7 +19,7 @@ nEvt = 0;
 // Possibility to display fully one chosen event
 nEventDisplay = 2;
 
-seuil = -30.; //threshold to keep event, in mV
+seuil = -50. ;//threshold to keep event, in mV
 
 myfile = new TFile("MyTree.root","recreate");
 
@@ -31,6 +31,9 @@ mytree->Branch("delta_t", &dt);
 
 Tmin = 0;
 Tmax = 0;
+
+fichier_dt.open("delta_t.txt");                                            // <-- AJOUT
+fichier_dt << "# delta_t (us), seuil = " << seuil << " mV" << std::endl;   // <-- AJOUT
 
 
 }
@@ -67,6 +70,8 @@ c1->SaveAs("MyHisto.pdf");
 
 myfile->Close();
 
+fichier_dt.close();   //
+
 
 }
 
@@ -98,12 +103,10 @@ if (T.size()>3) {
 }
 }
 
-if (DT.size()>1&& DT.size()<3) {
+if (DT.size()>1&& DT.size()<3 && DT[1]-DT[0]>0.012) {
     dt = DT[1]-DT[0];
     mytree->Fill();
+    fichier_dt << dt << std::endl;   //
 }
 
-}    
-
-
-
+}
